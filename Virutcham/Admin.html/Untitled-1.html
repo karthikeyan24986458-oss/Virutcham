@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Virutcham— Handcrafted Bridal, Bharatanatyam &amp; Antique Jewellery, UK-wide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Marcellus&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sapphire: '#1E3A5F',
+          sapphiredeep: '#122540',
+          ruby: '#A61C3C',
+          emerald: '#0F6B4C',
+          gold: '#C9A227',
+          goldlight: '#E3C158',
+          ivory: '#F6F2E8',
+          ink: '#241B12',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          label: ['"Marcellus"', 'serif'],
+          body: ['"Mulish"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Mulish', sans-serif; background: #FBFAF6; color: #241B12; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .font-display { font-family: 'Playfair Display', serif; }
+  .font-label { font-family: 'Marcellus', serif; letter-spacing: 0.12em; }
+
+  /* signature Mughal-arch frame, distinct pointed arch */
+  .arch-frame {
+    clip-path: polygon(50% 0%, 84% 19%, 100% 44%, 100% 100%, 0% 100%, 0% 44%, 16% 19%);
+  }
+
+  .jaali-bg {
+    background-image:
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%),
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+  }
+
+  .divider-motif { display: flex; align-items: center; gap: 14px; }
+  .divider-motif .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,39,0.6), transparent); }
+
+  .card-lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .card-lift:hover { transform: translateY(-5px); box-shadow: 0 18px 32px rgba(18,37,64,0.16); }
+
+  .nav-link { position: relative; }
+  .nav-link.active { color: #E3C158; }
+  .nav-link.active::after { content:''; position:absolute; left:0; right:0; bottom:-8px; height:1.5px; background:#E3C158; }
+
+  ::selection { background: #E3C158; color: #122540; }
+  input:focus, button:focus, select:focus, a:focus { outline: 2px solid #C9A227; outline-offset: 2px; }
+
+  .status-badge { letter-spacing: 0.02em; }
+
+  .tier-card { transition: transform .2s ease, box-shadow .2s ease; }
+  .tier-card:hover { transform: translateY(-4px); }
+
+  @keyframes riseIn { 0% { opacity:0; transform: translateY(16px); } 100% { opacity:1; transform: translateY(0); } }
+  .rise { animation: riseIn .8s ease both; }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+</style>
+</head>
+<body class="text-ink">
+
+<nav class="sticky top-0 z-50 bg-sapphire text-ivory border-b border-gold/20">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="landing.html" class="nav-btn flex items-center gap-2">
+      <svg width="24" height="28" viewBox="0 0 24 28">
+        <path d="M12 0 L20 5 L24 12 L24 28 L0 28 L0 12 L4 5 Z" fill="none" stroke="#E3C158" stroke-width="1.3"/>
+      </svg>
+      <span class="font-display font-semibold text-2xl">Virutcham</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-label text-[11px]">
+      <a href="landing.html" class="nav-btn nav-link">HOME</a>
+      <a href="marketplace.html" class="nav-btn nav-link">SHOP</a>
+      <a href="rewards.html" class="nav-btn nav-link">REWARDS</a>
+      <a href="marketplace.html?seller=1" class="nav-btn nav-link">SELL WITH US</a>
+      <a href="admin.html" class="nav-btn nav-link active">ADMIN</a>
+    </div>
+    <a href="auth.html" class="nav-btn font-label text-[11px] border border-gold/60 text-goldlight px-4 py-2 hover:bg-gold hover:text-sapphiredeep transition">SIGN IN</a>
+  </div>
+</nav>
+
+<!-- ================= ADMIN ================= -->
+<section id="view-admin" class="view-page">
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <h2 class="font-display italic text-3xl font-medium mb-1">Admin desk</h2>
+    <p class="text-ink/60 mb-8">Review artisan verifications, applications, payouts, and loyalty members.</p>
+
+    <div class="flex flex-wrap gap-6 mb-8 font-label text-[10px] border-b border-sapphire/10">
+      <button data-admintab="kyc" class="admintab-btn pb-3 border-b-2 border-gold text-ink">KYC QUEUE</button>
+      <button data-admintab="apps" class="admintab-btn pb-3 border-b-2 border-transparent text-ink/50">ARTISAN APPLICATIONS</button>
+      <button data-admintab="payouts" class="admintab-btn pb-3 border-b-2 border-transparent text-ink/50">PAYOUTS</button>
+      <button data-admintab="users" class="admintab-btn pb-3 border-b-2 border-transparent text-ink/50">USERS</button>
+      <button data-admintab="loyalty" class="admintab-btn pb-3 border-b-2 border-transparent text-ink/50">LOYALTY MEMBERS</button>
+    </div>
+
+    <!-- KYC -->
+    <div id="admin-kyc" class="admin-panel">
+      <div class="border border-sapphire/15">
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 font-label text-[10px] text-ink/55 border-b border-sapphire/10">
+          <span>APPLICANT</span><span>SUBMITTED</span><span>DOCS</span><span>STATUS</span><span>ACTION</span>
+        </div>
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 text-sm border-b border-sapphire/10 items-center">
+          <span>Kanak Studio</span><span class="text-xs">Jul 08, 2026</span><span>3</span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-amber-100 text-amber-800 w-fit">In review</span>
+          <span class="flex gap-2"><button class="text-xs px-3 py-1 bg-sapphire text-ivory">Approve</button><button class="text-xs px-3 py-1 border border-ruby text-ruby">Reject</button></span>
+        </div>
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 text-sm border-b border-sapphire/10 items-center">
+          <span>Natyaalaya UK</span><span class="text-xs">Jul 06, 2026</span><span>4</span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-amber-100 text-amber-800 w-fit">Pending</span>
+          <span class="flex gap-2"><button class="text-xs px-3 py-1 bg-sapphire text-ivory">Approve</button><button class="text-xs px-3 py-1 border border-ruby text-ruby">Reject</button></span>
+        </div>
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 text-sm items-center">
+          <span>Anaya Heritage Jewels</span><span class="text-xs">Jul 02, 2026</span><span>3</span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-green-100 text-green-800 w-fit">Approved</span>
+          <span class="text-xs text-ink/50">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPLICATIONS -->
+    <div id="admin-apps" class="admin-panel hidden">
+      <div class="border border-sapphire/15">
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 font-label text-[10px] text-ink/55 border-b border-sapphire/10">
+          <span>APPLICANT</span><span>SPECIALTY</span><span>SUBMITTED</span><span>STATUS</span><span>ACTION</span>
+        </div>
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 text-sm border-b border-sapphire/10 items-center">
+          <span>Heritage Kundan Works</span><span>Antique restoration</span><span class="text-xs">Jul 09, 2026</span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-amber-100 text-amber-800 w-fit">Submitted</span>
+          <span class="flex gap-2"><button class="text-xs px-3 py-1 bg-sapphire text-ivory">Review</button></span>
+        </div>
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 text-sm items-center">
+          <span>Sundari Temple Jewels</span><span>Bharatanatyam sets</span><span class="text-xs">Jul 04, 2026</span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-green-100 text-green-800 w-fit">Approved</span>
+          <span class="text-xs text-ink/50">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYOUTS -->
+    <div id="admin-payouts" class="admin-panel hidden">
+      <div class="border border-sapphire/15">
+        <div class="grid grid-cols-6 gap-4 px-4 py-3 font-label text-[10px] text-ink/55 border-b border-sapphire/10">
+          <span>ARTISAN</span><span>PERIOD</span><span>GROSS</span><span>COMMISSION</span><span>NET</span><span>STATUS</span>
+        </div>
+        <div class="grid grid-cols-6 gap-4 px-4 py-3 text-sm border-b border-sapphire/10 items-center">
+          <span>Anaya Heritage Jewels</span><span class="text-xs">Jul 01–07</span><span>£2,840</span><span>£227</span><span>£2,613</span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-blue-100 text-blue-800 w-fit">Processing</span>
+        </div>
+        <div class="grid grid-cols-6 gap-4 px-4 py-3 text-sm items-center">
+          <span>Natyaalaya UK</span><span class="text-xs">Jun 24–30</span><span>£1,420</span><span>£114</span><span>£1,306</span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-green-100 text-green-800 w-fit">Paid</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="admin-users" class="admin-panel hidden">
+      <div class="border border-sapphire/15">
+        <div class="grid grid-cols-4 gap-4 px-4 py-3 font-label text-[10px] text-ink/55 border-b border-sapphire/10">
+          <span>NAME</span><span>EMAIL</span><span>ROLES</span><span>STATUS</span>
+        </div>
+        <div class="grid grid-cols-4 gap-4 px-4 py-3 text-sm border-b border-sapphire/10 items-center">
+          <span>Anaya Kapoor</span><span class="text-xs">anaya@heritagejewels.co.uk</span>
+          <span class="flex gap-1"><span class="font-label text-[9px] px-2 py-0.5 bg-sapphire text-ivory">SELLER</span><span class="font-label text-[9px] px-2 py-0.5 border border-sapphire/20">BUYER</span></span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-green-100 text-green-800 w-fit">Active</span>
+        </div>
+        <div class="grid grid-cols-4 gap-4 px-4 py-3 text-sm items-center">
+          <span>Priya Shah</span><span class="text-xs">priya@example.co.uk</span>
+          <span class="flex gap-1"><span class="font-label text-[9px] px-2 py-0.5 border border-sapphire/20">BUYER</span></span>
+          <span class="status-badge text-xs px-2 py-0.5 bg-green-100 text-green-800 w-fit">Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOYALTY MEMBERS -->
+    <div id="admin-loyalty" class="admin-panel hidden">
+      <div class="border border-sapphire/15">
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 font-label text-[10px] text-ink/55 border-b border-sapphire/10">
+          <span>MEMBER</span><span>TIER</span><span>POINTS</span><span>LIFETIME SPEND</span><span>JOINED</span>
+        </div>
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 text-sm border-b border-sapphire/10 items-center">
+          <span>Priya Shah</span><span class="font-label text-[9px] px-2 py-0.5 bg-gold text-sapphiredeep w-fit">SWARNA</span><span>3,420 pts</span><span>£612.00</span><span class="text-xs">Feb 2025</span>
+        </div>
+        <div class="grid grid-cols-5 gap-4 px-4 py-3 text-sm items-center">
+          <span>Ravi Patel</span><span class="font-label text-[9px] px-2 py-0.5 border border-sapphire/20 w-fit">RAJAT</span><span>640 pts</span><span>£210.00</span><span class="text-xs">Nov 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  document.querySelectorAll('.admintab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.admintab-btn').forEach(b => {
+        b.classList.remove('border-gold','text-ink');
+        b.classList.add('border-transparent','text-ink/50');
+      });
+      btn.classList.add('border-gold','text-ink');
+      btn.classList.remove('border-transparent','text-ink/50');
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('admin-'+btn.dataset.admintab).classList.remove('hidden');
+    });
+  });
+</script>
+</body>
+</html>

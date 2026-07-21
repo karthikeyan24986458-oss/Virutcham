@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Virutcahm — Handcrafted Bridal, Bharatanatyam &amp; Antique Jewellery, UK-wide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Marcellus&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sapphire: '#1E3A5F',
+          sapphiredeep: '#122540',
+          ruby: '#A61C3C',
+          emerald: '#0F6B4C',
+          gold: '#C9A227',
+          goldlight: '#E3C158',
+          ivory: '#F6F2E8',
+          ink: '#241B12',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          label: ['"Marcellus"', 'serif'],
+          body: ['"Mulish"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Mulish', sans-serif; background: #FBFAF6; color: #241B12; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .font-display { font-family: 'Playfair Display', serif; }
+  .font-label { font-family: 'Marcellus', serif; letter-spacing: 0.12em; }
+
+  /* signature Mughal-arch frame, distinct pointed arch */
+  .arch-frame {
+    clip-path: polygon(50% 0%, 84% 19%, 100% 44%, 100% 100%, 0% 100%, 0% 44%, 16% 19%);
+  }
+
+  .jaali-bg {
+    background-image:
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%),
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+  }
+
+  .divider-motif { display: flex; align-items: center; gap: 14px; }
+  .divider-motif .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,39,0.6), transparent); }
+
+  .card-lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .card-lift:hover { transform: translateY(-5px); box-shadow: 0 18px 32px rgba(18,37,64,0.16); }
+
+  .nav-link { position: relative; }
+  .nav-link.active { color: #E3C158; }
+  .nav-link.active::after { content:''; position:absolute; left:0; right:0; bottom:-8px; height:1.5px; background:#E3C158; }
+
+  ::selection { background: #E3C158; color: #122540; }
+  input:focus, button:focus, select:focus, a:focus { outline: 2px solid #C9A227; outline-offset: 2px; }
+
+  .status-badge { letter-spacing: 0.02em; }
+
+  .tier-card { transition: transform .2s ease, box-shadow .2s ease; }
+  .tier-card:hover { transform: translateY(-4px); }
+
+  @keyframes riseIn { 0% { opacity:0; transform: translateY(16px); } 100% { opacity:1; transform: translateY(0); } }
+  .rise { animation: riseIn .8s ease both; }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+</style>
+</head>
+<body class="text-ink">
+
+<nav class="sticky top-0 z-50 bg-sapphire text-ivory border-b border-gold/20">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="landing.html" class="nav-btn flex items-center gap-2">
+      <svg width="24" height="28" viewBox="0 0 24 28">
+        <path d="M12 0 L20 5 L24 12 L24 28 L0 28 L0 12 L4 5 Z" fill="none" stroke="#E3C158" stroke-width="1.3"/>
+      </svg>
+      <span class="font-display font-semibold text-2xl">Virutcham</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-label text-[11px]">
+      <a href="landing.html" class="nav-btn nav-link active">HOME</a>
+      <a href="marketplace.html" class="nav-btn nav-link">SHOP</a>
+      <a href="rewards.html" class="nav-btn nav-link">REWARDS</a>
+      <a href="marketplace.html?seller=1" class="nav-btn nav-link">SELL WITH US</a>
+      <a href="admin.html" class="nav-btn nav-link">ADMIN</a>
+    </div>
+    <a href="auth.html" class="nav-btn font-label text-[11px] border border-gold/60 text-goldlight px-4 py-2 hover:bg-gold hover:text-sapphiredeep transition">SIGN IN</a>
+  </div>
+</nav>
+
+<!-- ================= LANDING ================= -->
+<section id="view-landing" class="view-page">
+
+  <!-- HERO -->
+  <header class="bg-sapphire text-ivory jaali-bg">
+    <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-16 items-center">
+      <div class="rise">
+        <p class="font-label text-[11px] text-goldlight mb-6">HANDCRAFTED · DELIVERED UK-WIDE</p>
+        <h1 class="font-display italic text-5xl md:text-6xl font-medium leading-[1.08] mb-6">
+          Heritage,<br/>worn again.
+        </h1>
+        <p class="text-ivory/70 text-lg max-w-md mb-10 leading-relaxed">
+          Bridal sets, Bharatanatyam jewellery, and restored antique pieces — handcrafted by artisan families and delivered to your door, anywhere in the UK.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="marketplace.html" class="bg-gold text-sapphiredeep font-label text-[11px] px-7 py-3.5 hover:bg-goldlight transition inline-block">SHOP THE COLLECTION</a>
+          <a href="rewards.html" class="border border-ivory/30 font-label text-[11px] px-7 py-3.5 hover:border-ivory/70 transition inline-block">JOIN KANAK CIRCLE</a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="arch-frame bg-gradient-to-br from-gold via-ruby to-sapphiredeep h-[420px] w-full rise" style="animation-delay:.15s"></div>
+        <div class="absolute -bottom-6 -left-6 bg-ivory text-ink px-5 py-4 shadow-2xl hidden sm:block max-w-[220px]">
+          <p class="font-label text-[10px] text-ruby mb-1">KUNDAN · MEENAKARI</p>
+          <p class="font-display italic text-xl">Antique Bridal Choker</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COLLECTIONS STRIP -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="divider-motif mb-14">
+      <span class="line"></span>
+      <p class="font-label text-[11px] text-sapphire">THREE COLLECTIONS</p>
+      <span class="line"></span>
+    </div>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div class="card-lift">
+        <div class="arch-frame bg-gradient-to-br from-ruby to-sapphiredeep h-64"></div>
+        <p class="font-display italic text-2xl mt-5 mb-2">Bridal Sets</p>
+        <p class="text-sm text-ink/65 leading-relaxed">Kundan and meenakari necklace sets, jhumkas, and maang tikka — full sets for the mandap, fitted and shipped UK-wide.</p>
+      </div>
+      <div class="card-lift">
+        <div class="arch-frame bg-gradient-to-br from-emerald to-sapphiredeep h-64"></div>
+        <p class="font-display italic text-2xl mt-5 mb-2">Bharatanatyam Sets</p>
+        <p class="text-sm text-ink/65 leading-relaxed">Oddiyanam waist belts, jadai billai hair braids, and temple jhumkas — cast to stage specification, ready for exam season.</p>
+      </div>
+      <div class="card-lift">
+        <div class="arch-frame bg-gradient-to-br from-gold to-ruby h-64"></div>
+        <p class="font-display italic text-2xl mt-5 mb-2">Antique Collection</p>
+        <p class="text-sm text-ink/65 leading-relaxed">Heirloom pieces cleaned, restrung, and restored — with provenance notes kept for every family piece we handle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UK TRUST BAND -->
+  <section class="bg-ivory">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid sm:grid-cols-4 gap-8 text-center">
+      <div>
+        <p class="font-display text-2xl font-semibold">Free UK delivery</p>
+        <p class="text-xs text-ink/55 mt-2">On orders over £150</p>
+      </div>
+      <div>
+        <p class="font-display text-2xl font-semibold">Same-week fittings</p>
+        <p class="text-xs text-ink/55 mt-2">London · Birmingham · Leicester</p>
+      </div>
+      <div>
+        <p class="font-display text-2xl font-semibold">Hallmark checked</p>
+        <p class="text-xs text-ink/55 mt-2">Every gold-plated piece verified</p>
+      </div>
+      <div>
+        <p class="font-display text-2xl font-semibold">30-day returns</p>
+        <p class="text-xs text-ink/55 mt-2">No questions asked</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REWARDS TEASER -->
+  <section class="bg-sapphiredeep text-ivory">
+    <div class="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div>
+        <p class="font-label text-[11px] text-goldlight mb-3">Virutcham CIRCLE</p>
+        <h2 class="font-display italic text-3xl md:text-4xl font-medium mb-3">Earn heritage points on every order.</h2>
+        <p class="text-ivory/65 max-w-lg">Points on every pound spent, early access to new bridal drops, and free alterations once you reach Swarna tier.</p>
+      </div>
+      <a href="rewards.html" class="bg-gold text-sapphiredeep font-label text-[11px] px-7 py-3.5 hover:bg-goldlight transition whitespace-nowrap inline-block">VIEW REWARDS</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-sapphire text-ivory/60">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid sm:grid-cols-3 gap-8 text-sm">
+      <div>
+        <p class="font-display italic text-ivory text-2xl mb-2">Virutcham</p>
+        <p>Handcrafted bridal, dance, and antique jewellery, delivered across the UK.</p>
+      </div>
+      <div>
+        <p class="font-label text-[10px] text-goldlight mb-3">FOR ARTISANS</p>
+        <p class="mb-1">Apply as a seller</p>
+        <p class="mb-1">Payout schedule</p>
+        <p>Craft standards</p>
+      </div>
+      <div>
+        <p class="font-label text-[10px] text-goldlight mb-3">FOR CUSTOMERS</p>
+        <p class="mb-1">Bridal consultation</p>
+        <p class="mb-1">Restoration service</p>
+        <p>Virutcham Circle rewards</p>
+      </div>
+    </div>
+  </footer>
+</section>
+
+
+
+</body>
+</html>

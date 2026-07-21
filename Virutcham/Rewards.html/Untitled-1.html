@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Virutcham — Handcrafted Bridal, Bharatanatyam &amp; Antique Jewellery, UK-wide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Marcellus&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sapphire: '#1E3A5F',
+          sapphiredeep: '#122540',
+          ruby: '#A61C3C',
+          emerald: '#0F6B4C',
+          gold: '#C9A227',
+          goldlight: '#E3C158',
+          ivory: '#F6F2E8',
+          ink: '#241B12',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          label: ['"Marcellus"', 'serif'],
+          body: ['"Mulish"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Mulish', sans-serif; background: #FBFAF6; color: #241B12; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .font-display { font-family: 'Playfair Display', serif; }
+  .font-label { font-family: 'Marcellus', serif; letter-spacing: 0.12em; }
+
+  /* signature Mughal-arch frame, distinct pointed arch */
+  .arch-frame {
+    clip-path: polygon(50% 0%, 84% 19%, 100% 44%, 100% 100%, 0% 100%, 0% 44%, 16% 19%);
+  }
+
+  .jaali-bg {
+    background-image:
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%),
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+  }
+
+  .divider-motif { display: flex; align-items: center; gap: 14px; }
+  .divider-motif .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,39,0.6), transparent); }
+
+  .card-lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .card-lift:hover { transform: translateY(-5px); box-shadow: 0 18px 32px rgba(18,37,64,0.16); }
+
+  .nav-link { position: relative; }
+  .nav-link.active { color: #E3C158; }
+  .nav-link.active::after { content:''; position:absolute; left:0; right:0; bottom:-8px; height:1.5px; background:#E3C158; }
+
+  ::selection { background: #E3C158; color: #122540; }
+  input:focus, button:focus, select:focus, a:focus { outline: 2px solid #C9A227; outline-offset: 2px; }
+
+  .status-badge { letter-spacing: 0.02em; }
+
+  .tier-card { transition: transform .2s ease, box-shadow .2s ease; }
+  .tier-card:hover { transform: translateY(-4px); }
+
+  @keyframes riseIn { 0% { opacity:0; transform: translateY(16px); } 100% { opacity:1; transform: translateY(0); } }
+  .rise { animation: riseIn .8s ease both; }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+</style>
+</head>
+<body class="text-ink">
+
+<nav class="sticky top-0 z-50 bg-sapphire text-ivory border-b border-gold/20">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="landing.html" class="nav-btn flex items-center gap-2">
+      <svg width="24" height="28" viewBox="0 0 24 28">
+        <path d="M12 0 L20 5 L24 12 L24 28 L0 28 L0 12 L4 5 Z" fill="none" stroke="#E3C158" stroke-width="1.3"/>
+      </svg>
+      <span class="font-display font-semibold text-2xl">Virutcham</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-label text-[11px]">
+      <a href="landing.html" class="nav-btn nav-link">HOME</a>
+      <a href="marketplace.html" class="nav-btn nav-link">SHOP</a>
+      <a href="rewards.html" class="nav-btn nav-link active">REWARDS</a>
+      <a href="marketplace.html?seller=1" class="nav-btn nav-link">SELL WITH US</a>
+      <a href="admin.html" class="nav-btn nav-link">ADMIN</a>
+    </div>
+    <a href="auth.html" class="nav-btn font-label text-[11px] border border-gold/60 text-goldlight px-4 py-2 hover:bg-gold hover:text-sapphiredeep transition">SIGN IN</a>
+  </div>
+</nav>
+
+<!-- ================= REWARDS ================= -->
+<section id="view-rewards" class="view-page">
+  <header class="bg-sapphire text-ivory jaali-bg">
+    <div class="max-w-5xl mx-auto px-6 py-16 text-center">
+      <p class="font-label text-[11px] text-goldlight mb-4">LOYALTY PROGRAM</p>
+      <h1 class="font-display italic text-5xl font-medium mb-5">Virutcham Circle</h1>
+      <p class="text-ivory/70 max-w-xl mx-auto leading-relaxed">Earn heritage points on every order — redeem them for discounts, alterations, and early access to new bridal drops.</p>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-6 py-16">
+
+    <!-- MEMBER DASHBOARD -->
+    <div class="border border-sapphire/15 p-6 mb-16 grid md:grid-cols-3 gap-6 items-center">
+      <div>
+        <p class="font-label text-[10px] text-ink/55 mb-1">YOUR TIER</p>
+        <p class="font-display italic text-3xl text-gold">Swarna (Gold)</p>
+      </div>
+      <div>
+        <p class="font-label text-[10px] text-ink/55 mb-1">POINTS BALANCE</p>
+        <p class="font-display text-3xl font-semibold">3,420 pts</p>
+        <div class="w-full bg-sapphire/10 h-2 mt-3">
+          <div class="bg-gold h-2" style="width: 68%"></div>
+        </div>
+        <p class="text-xs text-ink/50 mt-1">1,580 pts to Heera (Diamond)</p>
+      </div>
+      <div>
+        <p class="font-label text-[10px] text-ink/55 mb-1">REFERRAL CODE</p>
+        <p class="font-display text-2xl">KANAK-PRIYA24</p>
+      </div>
+    </div>
+
+    <div class="divider-motif mb-12">
+      <span class="line"></span>
+      <p class="font-label text-[11px] text-sapphire">MEMBERSHIP TIERS</p>
+      <span class="line"></span>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="tier-card border border-sapphire/15 p-7">
+        <p class="font-label text-[10px] text-ink/50 mb-2">TIER ONE</p>
+        <p class="font-display italic text-2xl mb-1">Rajat</p>
+        <p class="text-xs text-ink/50 mb-5">Silver · £0+ spend</p>
+        <ul class="text-sm text-ink/70 space-y-2 leading-relaxed">
+          <li>1 point per £1 spent</li>
+          <li>Birthday discount code</li>
+          <li>Member-only newsletter</li>
+        </ul>
+      </div>
+      <div class="tier-card border-2 border-gold p-7 bg-ivory">
+        <p class="font-label text-[10px] text-gold mb-2">TIER TWO</p>
+        <p class="font-display italic text-2xl mb-1">Swarna</p>
+        <p class="text-xs text-ink/50 mb-5">Gold · £500+ spend</p>
+        <ul class="text-sm text-ink/70 space-y-2 leading-relaxed">
+          <li>1.5 points per £1 spent</li>
+          <li>Free standard alterations</li>
+          <li>Early access to bridal drops</li>
+          <li>Free UK delivery, any order size</li>
+        </ul>
+      </div>
+      <div class="tier-card border border-sapphire/15 p-7">
+        <p class="font-label text-[10px] text-ink/50 mb-2">TIER THREE</p>
+        <p class="font-display italic text-2xl mb-1">Heera</p>
+        <p class="text-xs text-ink/50 mb-5">Diamond · £2,000+ spend</p>
+        <ul class="text-sm text-ink/70 space-y-2 leading-relaxed">
+          <li>2 points per £1 spent</li>
+          <li>Dedicated bridal stylist</li>
+          <li>Complimentary restoration once a year</li>
+          <li>Invitations to artisan trunk shows</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-16 grid md:grid-cols-3 gap-8 text-center">
+      <div>
+        <p class="font-display text-3xl font-semibold text-sapphire mb-1">Earn</p>
+        <p class="text-sm text-ink/60">Collect points automatically on every order, no sign-up needed beyond your account.</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-semibold text-sapphire mb-1">Track</p>
+        <p class="text-sm text-ink/60">Watch your tier and points balance grow from your account dashboard.</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl font-semibold text-sapphire mb-1">Redeem</p>
+        <p class="text-sm text-ink/60">Apply points at checkout for money off, or save them toward a bridal set.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+</body>
+</html>

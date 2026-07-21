@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Virutcham — Handcrafted Bridal, Ha, Bharatanatyam &amp; Antique Jewellery, UK-wide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Marcellus&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sapphire: '#1E3A5F',
+          sapphiredeep: '#122540',
+          ruby: '#A61C3C',
+          emerald: '#0F6B4C',
+          gold: '#C9A227',
+          goldlight: '#E3C158',
+          ivory: '#F6F2E8',
+          ink: '#241B12',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          label: ['"Marcellus"', 'serif'],
+          body: ['"Mulish"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Mulish', sans-serif; background: #FBFAF6; color: #241B12; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .font-display { font-family: 'Playfair Display', serif; }
+  .font-label { font-family: 'Marcellus', serif; letter-spacing: 0.12em; }
+
+  /* signature Mughal-arch frame, distinct pointed arch */
+  .arch-frame {
+    clip-path: polygon(50% 0%, 84% 19%, 100% 44%, 100% 100%, 0% 100%, 0% 44%, 16% 19%);
+  }
+
+  .jaali-bg {
+    background-image:
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%),
+      linear-gradient(45deg, rgba(201,162,39,0.10) 25%, transparent 25%, transparent 75%, rgba(201,162,39,0.10) 75%);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+  }
+
+  .divider-motif { display: flex; align-items: center; gap: 14px; }
+  .divider-motif .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,162,39,0.6), transparent); }
+
+  .card-lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .card-lift:hover { transform: translateY(-5px); box-shadow: 0 18px 32px rgba(18,37,64,0.16); }
+
+  .nav-link { position: relative; }
+  .nav-link.active { color: #E3C158; }
+  .nav-link.active::after { content:''; position:absolute; left:0; right:0; bottom:-8px; height:1.5px; background:#E3C158; }
+
+  ::selection { background: #E3C158; color: #122540; }
+  input:focus, button:focus, select:focus, a:focus { outline: 2px solid #C9A227; outline-offset: 2px; }
+
+  .status-badge { letter-spacing: 0.02em; }
+
+  .tier-card { transition: transform .2s ease, box-shadow .2s ease; }
+  .tier-card:hover { transform: translateY(-4px); }
+
+  @keyframes riseIn { 0% { opacity:0; transform: translateY(16px); } 100% { opacity:1; transform: translateY(0); } }
+  .rise { animation: riseIn .8s ease both; }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+</style>
+</head>
+<body class="text-ink">
+
+<nav class="sticky top-0 z-50 bg-sapphire text-ivory border-b border-gold/20">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="landing.html" class="nav-btn flex items-center gap-2">
+      <svg width="24" height="28" viewBox="0 0 24 28">
+        <path d="M12 0 L20 5 L24 12 L24 28 L0 28 L0 12 L4 5 Z" fill="none" stroke="#E3C158" stroke-width="1.3"/>
+      </svg>
+      <span class="font-display font-semibold text-2xl">Virutcham</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 font-label text-[11px]">
+      <a href="landing.html" class="nav-btn nav-link">HOME</a>
+      <a href="marketplace.html" class="nav-btn nav-link">SHOP</a>
+      <a href="rewards.html" class="nav-btn nav-link">REWARDS</a>
+      <a href="marketplace.html?seller=1" class="nav-btn nav-link">SELL WITH US</a>
+      <a href="admin.html" class="nav-btn nav-link">ADMIN</a>
+    </div>
+    <a href="auth.html" class="nav-btn font-label text-[11px] border border-gold/60 text-goldlight px-4 py-2 hover:bg-gold hover:text-sapphiredeep transition text-goldlight">SIGN IN</a>
+  </div>
+</nav>
+
+<!-- ================= AUTH ================= -->
+<section id="view-auth" class="view-page">
+  <div class="min-h-[calc(100vh-73px)] grid md:grid-cols-2">
+    <div class="bg-sapphire text-ivory flex flex-col justify-center px-10 py-16 jaali-bg">
+      <svg width="44" height="52" viewBox="0 0 24 28" class="mb-8">
+        <path d="M12 0 L20 5 L24 12 L24 28 L0 28 L0 12 L4 5 Z" fill="none" stroke="#E3C158" stroke-width="1.3"/>
+      </svg>
+      <h2 class="font-display italic text-4xl font-medium mb-4 max-w-sm">Your account holds your orders, your rewards, and your store.</h2>
+      <p class="text-ivory/60 max-w-sm leading-relaxed">Sign in as a customer to track orders and Kanak Circle points, or as an artisan partner to reach your dashboard and payouts.</p>
+    </div>
+
+    <div class="flex flex-col justify-center px-8 sm:px-16 py-16 bg-ivory">
+      <div class="max-w-sm w-full mx-auto">
+        <div class="flex gap-6 mb-8 font-label text-[11px]">
+          <button data-authtab="login" class="authtab-btn pb-2 border-b-2 border-gold text-ink">SIGN IN</button>
+          <button data-authtab="register" class="authtab-btn pb-2 border-b-2 border-transparent text-ink/50">CREATE ACCOUNT</button>
+        </div>
+
+        <div class="flex mb-7 border border-sapphire/15 w-fit">
+          <button data-role="buyer" class="role-btn px-4 py-2 text-sm font-medium bg-sapphire text-ivory">Buyer</button>
+          <button data-role="seller" class="role-btn px-4 py-2 text-sm font-medium text-ink/60">Artisan / Seller</button>
+        </div>
+
+        <div class="space-y-3 mb-6">
+          <button class="w-full border border-sapphire/20 py-2.5 text-sm font-medium flex items-center justify-center gap-2 hover:border-sapphire/50 transition">
+            <span class="font-label text-xs">G</span> Continue with Google
+          </button>
+          <button class="w-full border border-sapphire/20 py-2.5 text-sm font-medium flex items-center justify-center gap-2 hover:border-sapphire/50 transition">
+            <span class="font-label text-xs">f</span> Continue with Facebook
+          </button>
+        </div>
+
+        <div class="divider-motif mb-6"><span class="line"></span><span class="font-label text-[10px] text-ink/50">OR</span><span class="line"></span></div>
+
+        <form class="space-y-4" onsubmit="return false;">
+          <div>
+            <label class="block font-label text-[10px] text-ink/60 mb-1.5">EMAIL</label>
+            <input type="email" placeholder="you@example.com" class="w-full border border-sapphire/20 px-3 py-2.5 bg-transparent text-sm" />
+          </div>
+          <div>
+            <label class="block font-label text-[10px] text-ink/60 mb-1.5">PASSWORD</label>
+            <input type="password" placeholder="••••••••••" class="w-full border border-sapphire/20 px-3 py-2.5 bg-transparent text-sm" />
+          </div>
+          <button id="authSubmit" class="w-full bg-sapphire text-ivory py-3 font-label text-[11px] hover:bg-sapphiredeep transition">SIGN IN</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  document.querySelectorAll('.authtab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.authtab-btn').forEach(b => {
+        b.classList.remove('border-gold','text-ink');
+        b.classList.add('border-transparent','text-ink/50');
+      });
+      btn.classList.add('border-gold','text-ink');
+      btn.classList.remove('border-transparent','text-ink/50');
+      document.getElementById('authSubmit').textContent = btn.dataset.authtab === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT';
+    });
+  });
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.role-btn').forEach(b => {
+        b.classList.remove('bg-sapphire','text-ivory');
+        b.classList.add('text-ink/60');
+      });
+      btn.classList.add('bg-sapphire','text-ivory');
+      btn.classList.remove('text-ink/60');
+    });
+  });
+</script>
+</body>
+</html>
